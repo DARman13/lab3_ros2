@@ -1,0 +1,32 @@
+<root BTCPP_format="4">
+  <BehaviorTree ID="CleanRoom">
+    <Sequence name="clean_room">
+      <!-- 1. Перевірка комплекту (подушки/простирадла); якщо бракує - поповнення з візка -->
+      <Fallback name="bedding_complete">
+        <ExecuteTask name="check_bedding" task="check_bedding" arg="" />
+        <ExecuteTask name="restock_bedding" task="restock_bedding" arg="pillow,sheet" />
+      </Fallback>
+
+      <!-- 2. Очищення плями: до 3 спроб, інакше виклик персоналу і провал місії -->
+      <Fallback name="stain_handling">
+        <RetryUntilSuccessful num_attempts="3">
+          <ExecuteTask name="clean_stain" task="clean_stain" arg="" />
+        </RetryUntilSuccessful>
+        <ForceFailure>
+          <ExecuteTask name="report_issue" task="report_issue" arg="" />
+        </ForceFailure>
+      </Fallback>
+
+      <!-- 3. Заміна білизни -->
+      <ExecuteTask name="replace_linen" task="replace_linen" arg="" />
+
+      <!-- 4. Ковдра залежно від сезону (Blackboard: season); остання гілка - за замовчуванням -->
+      <Switch3 variable="{season}" case_1="winter" case_2="summer" case_3="autumn">
+        <ExecuteTask name="warm_duvet" task="replace_blanket" arg="warm_duvet" />
+        <ExecuteTask name="light_blanket" task="replace_blanket" arg="light_blanket" />
+        <ExecuteTask name="autumn_duvet" task="replace_blanket" arg="all_season_duvet" />
+        <ExecuteTask name="spring_duvet" task="replace_blanket" arg="all_season_duvet" />
+      </Switch3>
+    </Sequence>
+  </BehaviorTree>
+</root>

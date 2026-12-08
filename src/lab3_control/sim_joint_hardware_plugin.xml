@@ -1,0 +1,7 @@
+<library path="sim_joint_hardware">
+  <class name="lab3_control/SimJointHardware"
+         type="lab3_control::SimJointHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Симульований привід суглоба із затримками актуації та фідбеку.</description>
+  </class>
+</library>

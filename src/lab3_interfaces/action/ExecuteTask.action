@@ -1,0 +1,10 @@
+# Goal
+string task_name
+string argument
+---
+# Result
+bool success
+string message
+---
+# Feedback
+string status

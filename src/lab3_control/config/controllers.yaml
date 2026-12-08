@@ -1,0 +1,23 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 20  # Гц, період квантування T = 50 мс
+
+    p_controller:
+      type: lab3_control/PPositionController
+
+    p_controller_compensated:
+      type: lab3_control/PPositionController
+
+p_controller:
+  ros__parameters:
+    kp: 5.0
+    target: 0.05
+    loop_delay: 0.15
+    compensate: false
+
+p_controller_compensated:
+  ros__parameters:
+    kp: 5.0
+    target: 0.05
+    loop_delay: 0.15   # Δt_actuation + Δt_feedback
+    compensate: true

@@ -1,0 +1,7 @@
+<library path="p_position_controller">
+  <class name="lab3_control/PPositionController"
+         type="lab3_control::PPositionController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>П-регулятор положення з лінійним предиктором затримки.</description>
+  </class>
+</library>
